@@ -32,4 +32,16 @@ function accountView(d){document.getElementById('modalContent').innerHTML=`<h2>M
 document.getElementById('authButton').onclick=async()=>{if(!currentUser){openAuth();return}try{accountView(await api('/api/me'))}catch{openAuth()}};
 (API_ROOT?Promise.reject(new Error('Please sign in')):api('/api/me')).then(d=>{currentUser=d.user;for(const x of d.saved)saved.add(x);render();renderFiles(d.documents);document.getElementById('authButton').textContent='My account'}).catch(()=>renderFiles([]));
 try{const l=sessionStorage.getItem('sb_language');if(l&&words[l]){document.getElementById('language').value=l;document.getElementById('language').dispatchEvent(new Event('change'))}}catch{}
+</script><!-- Supabase JavaScript client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = https://qcxwqdcctclafdcziqok.supabase.co
+  const SUPABASE_PUBLISHABLE_KEY = sb_publishable_LQo0Q3sntlTD6CY5-TLv-Q_LGT4UnTq
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log("ScholarBridge Supabase client initialized.");
 </script></body></html>
